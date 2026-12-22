@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 26rem; margin: 2rem auto; padding: 0 1rem; background: #eef2f0; color: #16302b; }
+    input, select, button { font: inherit; padding: .5rem; margin: .25rem 0; width: 100%; box-sizing: border-box; }
+    button { background: #16302b; color: #fff; border: 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Калькулятор</h1>
+  <form method="post">
+    <input name="a" type="number" step="any" placeholder="Первое число" required>
+    <select name="op" aria-label="Операция">
+      <option>+</option><option>-</option><option>*</option><option>/</option>
+    </select>
+    <input name="b" type="number" step="any" placeholder="Второе число" required>
+    <button>Посчитать</button>
+  </form>
+  {% if result is not none %}<h2>Результат: {{ result }}</h2>{% endif %}
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+</body>
+</html>
