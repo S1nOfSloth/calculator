@@ -25,6 +25,7 @@
   {% if history %}
   <h3>История</h3>
   <ul>{% for item in history %}<li>{{ item }}</li>{% endfor %}</ul>
+  <form method="post" action="/clear"><button>Очистить историю</button></form>
   {% endif %}
 </body>
 </html>

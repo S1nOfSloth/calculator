@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
 
 import database
 from calculator import calculate
@@ -19,6 +19,12 @@ def index():
             error = f"Ошибка: {e}"
     return render_template("index.html", result=result, error=error,
                            history=database.latest())
+
+
+@app.post("/clear")
+def clear():
+    database.clear()
+    return redirect(url_for("index"))
 
 
 if __name__ == "__main__":
