@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 
+import database
 from calculator import calculate
 
 app = Flask(__name__)
@@ -13,9 +14,11 @@ def index():
             a = float(request.form["a"])
             b = float(request.form["b"])
             result = calculate(a, b, request.form["op"])
+            database.add(f"{a} {request.form['op']} {b} = {result}")
         except (ValueError, ZeroDivisionError, OverflowError) as e:
             error = f"Ошибка: {e}"
-    return render_template("index.html", result=result, error=error)
+    return render_template("index.html", result=result, error=error,
+                           history=database.latest())
 
 
 if __name__ == "__main__":
