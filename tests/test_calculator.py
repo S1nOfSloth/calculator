@@ -5,7 +5,7 @@ from calculator import calculate
 
 
 @pytest.mark.parametrize("a,b,op,expected", [
-    (2, 3, "+", 5), (5, 3, "-", 2), (4, 3, "*", 12), (10, 4, "/", 2.5),
+    (2, 3, "+", 5), (5, 3, "-", 2), (4, 3, "*", 12), (10, 4, "/", 2.5), (2, 10, "^", 1024), (10, 3, "%", 1),
 ])
 def test_operations(a, b, op, expected):
     assert calculate(a, b, op) == expected
